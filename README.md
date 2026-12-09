@@ -57,15 +57,8 @@ composer remove yireo/magento2-csp-whitelist-inline-js
 Version 2.0.0 also removes the "Policies" admin settings for checkout and admin order create
 (`csp/policies/storefront_checkout_index_index/scripts/*` and `csp/policies/admin_sales_order_create_index/scripts/*`).
 They allowed turning off the core CSP protection of these pages (inline scripts blocked) with one admin setting.
-Removing the fields doesn't reset values that were already saved, so check for overrides and remove them:
-
-```
-bin/magento config:show | grep csp/policies
-```
-
-```sql
-DELETE FROM core_config_data WHERE path LIKE 'csp/policies/%';
-```
+The values that were saved with these settings are removed by the `RemoveCspPolicyOverrides` data patch
+on `bin/magento setup:upgrade`, so these pages use the core CSP policies again.
 
 If a project really needs inline scripts on checkout temporarily, set it in `app/etc/config.php` (`bin/magento config:set`
 refuses paths without an admin field):
