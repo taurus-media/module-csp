@@ -3,8 +3,6 @@
 ### Main Features: ###
 
 * Separate domain whitelist per CSP directive, so a domain is only added to the directives it is configured for
-* Whitelists inline scripts in block HTML and in the page head, instead of the `Yireo_CspWhitelistInlineJs` plugin (disabled in `etc/frontend/di.xml`)
-* Uses its own `Taurus\Csp\Util\ScriptFinder`, so it works with `yireo/magento2-csp-whitelist-inline-js` 0.1.x, which removed its `ScriptFinder` class
 
 ### Configuration ###
 
@@ -43,4 +41,15 @@ Remove it afterwards:
 
 ```sql
 DELETE FROM core_config_data WHERE path = 'csp/whitelist/domains';
+```
+
+Version 2.0.0 also removes the inline script whitelisting (and the `yireo/magento2-csp-whitelist-inline-js` dependency).
+It added a nonce to every inline script, including scripts injected through CMS content or the HTML head config,
+which made the CSP on checkout useless. Inline scripts on pages that don't allow them (checkout) are now blocked unless
+they are rendered with `$secureRenderer->renderTag()` (or `$hyvaCsp->registerInlineScript()` on Hyvä). Fix those
+templates instead of allowing inline scripts. If the project requires `yireo/magento2-csp-whitelist-inline-js`
+directly, remove it, since it does the same as the removed plugins:
+
+```
+composer remove yireo/magento2-csp-whitelist-inline-js
 ```

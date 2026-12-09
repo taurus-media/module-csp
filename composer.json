@@ -5,7 +5,7 @@
   "type": "magento2-module",
   "require": {
     "magento/framework": "*",
-    "yireo/magento2-csp-whitelist-inline-js": "*"
+    "magento/module-csp": "*"
   },
   "license": [
     "MIT"
