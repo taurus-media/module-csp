@@ -10,21 +10,38 @@ use Magento\Framework\App\Helper\AbstractHelper;
 
 class Data extends AbstractHelper
 {
-    const XML_PATH_WHITELIST_DOMAINS = 'csp/whitelist/domains';
+    const XML_PATH_WHITELIST = 'csp/whitelist/';
 
     /**
-     * Get whitelisted domains from admin config
-     *
-     * @return string[]
+     * CSP directives that have their own whitelist field in the admin config
      */
-    public function getTrustedDomains()
+    const DIRECTIVES = [
+        'script-src',
+        'style-src',
+        'img-src',
+        'connect-src',
+        'media-src',
+        'font-src',
+        'frame-src',
+        'form-action',
+    ];
+
+    /**
+     * Get whitelisted domains per CSP directive from admin config
+     *
+     * @return array [directive => [id => domain]]
+     */
+    public function getTrustedDomains(): array
     {
         $result = [];
-        $domains = explode("\n", $this->scopeConfig->getValue(self::XML_PATH_WHITELIST_DOMAINS, 'store'));
-        foreach ($domains as $i => $domain) {
-            $domain = trim($domain);
-            if (!empty($domain)) {
-                $result['custom_config_' . $i] = trim($domain);
+        foreach (self::DIRECTIVES as $directive) {
+            $configPath = self::XML_PATH_WHITELIST . str_replace('-', '_', $directive);
+            $domains = explode("\n", (string)$this->scopeConfig->getValue($configPath));
+            foreach ($domains as $i => $domain) {
+                $domain = trim($domain);
+                if ($domain !== '') {
+                    $result[$directive]['custom_config_' . $i] = $domain;
+                }
             }
         }
 
