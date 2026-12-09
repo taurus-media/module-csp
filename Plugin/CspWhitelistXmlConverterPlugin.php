@@ -17,20 +17,6 @@ class CspWhitelistXmlConverterPlugin
     private $helper;
 
     /**
-     * @var string[]
-     */
-    private $allowedPolicies = [
-        'script-src',
-        'style-src',
-        'img-src',
-        'connect-src',
-        'media-src',
-        'font-src',
-        'frame-src',
-        'form-action'
-    ];
-
-    /**
      * @param Data $helper
      */
     public function __construct(
@@ -40,20 +26,17 @@ class CspWhitelistXmlConverterPlugin
     }
 
     /**
-     * Whitelist configured domains for CSP
+     * Whitelist the configured domains, each only for its own CSP directive
      *
      * @param Converter $subject
-     * @param $config
+     * @param array $config
      * @return array
      */
     public function afterConvert(Converter $subject, $config)
     {
-        if ($trustedDomains = $this->helper->getTrustedDomains()) {
-            foreach ($config as $policyId => $policy) {
-                if (in_array($policyId, $this->allowedPolicies)) {
-                    $config[$policyId]['hosts'] = array_merge($policy['hosts'] ?? [], $trustedDomains);
-                }
-            }
+        foreach ($this->helper->getTrustedDomains() as $directive => $domains) {
+            $config[$directive]['hosts'] = array_merge($config[$directive]['hosts'] ?? [], $domains);
+            $config[$directive]['hashes'] = $config[$directive]['hashes'] ?? [];
         }
 
         return $config;

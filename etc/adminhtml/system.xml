@@ -41,8 +41,36 @@
             </group>
             <group id="whitelist" translate="label" sortOrder="30" showInDefault="10" showInWebsite="0" showInStore="0">
                 <label>Whitelist</label>
-                <field id="domains" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
-                    <label>Trusted Domains</label>
+                <field id="script_src" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>script-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="style_src" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>style-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="img_src" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>img-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="connect_src" translate="label" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>connect-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="media_src" translate="label" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>media-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="font_src" translate="label" type="textarea" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>font-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="frame_src" translate="label" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>frame-src</label>
+                    <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
+                </field>
+                <field id="form_action" translate="label" type="textarea" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>form-action</label>
                     <comment>One domain per line. Wildcards allowed (E.g.: *.google.com)</comment>
                 </field>
             </group>
