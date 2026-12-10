@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2024. Taurus. All rights reserved
+ * @author Alex Tolochko
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <csp>
+            <mode>
+                <storefront>
+                    <report_uri>/taurus_csp/report</report_uri>
+                </storefront>
+                <admin>
+                    <report_uri>/taurus_csp/report</report_uri>
+                </admin>
+            </mode>
+        </csp>
+    </default>
+</config>

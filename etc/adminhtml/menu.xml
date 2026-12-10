@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2024. Taurus. All rights reserved
+ * @author Alex Tolochko
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Taurus_Csp::reports" title="CSP Reports" translate="title" module="Taurus_Csp" sortOrder="100"
+             parent="Magento_Backend::system_tools" action="taurus_csp/report/index" resource="Taurus_Csp::reports"/>
+        <add id="Taurus_Csp::whitelist" title="CSP Whitelist" translate="title" module="Taurus_Csp" sortOrder="110"
+             parent="Magento_Backend::system_tools" action="taurus_csp/whitelist/index" resource="Taurus_Csp::whitelist"/>
+    </menu>
+</config>
