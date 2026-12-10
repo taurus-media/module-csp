@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2024. Taurus. All rights reserved
+ * @author Alex Tolochko
+ */
+ -->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">taurus_csp_report_listing.taurus_csp_report_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>taurus_csp_report_columns</spinner>
+        <deps>
+            <dep>taurus_csp_report_listing.taurus_csp_report_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="taurus_csp_report_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">entity_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Taurus_Csp::reports</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider" name="taurus_csp_report_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction">
+            <action name="delete">
+                <settings>
+                    <confirm>
+                        <message translate="true">Delete the selected reports?</message>
+                        <title translate="true">Delete reports</title>
+                    </confirm>
+                    <url path="taurus_csp/report/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="taurus_csp_report_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>entity_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="directive" component="Magento_Ui/js/grid/columns/select" sortOrder="10">
+            <settings>
+                <options class="Taurus\Csp\Model\Source\Directive"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Directive</label>
+            </settings>
+        </column>
+        <column name="blocked_origin" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Blocked Domain</label>
+            </settings>
+        </column>
+        <column name="hits" sortOrder="30">
+            <settings>
+                <filter>textRange</filter>
+                <dataType>number</dataType>
+                <sorting>desc</sorting>
+                <label translate="true">Hits</label>
+            </settings>
+        </column>
+        <column name="blocked_url" sortOrder="40">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Last Blocked URL</label>
+            </settings>
+        </column>
+        <column name="document_url" sortOrder="50">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Last Page</label>
+            </settings>
+        </column>
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date" sortOrder="60">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">First Seen</label>
+            </settings>
+        </column>
+        <column name="updated_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date" sortOrder="70">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Last Seen</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="Taurus\Csp\Ui\Component\Listing\Column\ReportActions" sortOrder="80">
+            <settings>
+                <indexField>entity_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

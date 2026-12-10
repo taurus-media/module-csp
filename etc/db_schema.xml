@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2024. Taurus. All rights reserved
+ * @author Alex Tolochko
+ */
+ -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="taurus_csp_whitelist" resource="default" engine="innodb" comment="Taurus CSP Whitelist">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="varchar" name="directive" length="32" nullable="false" comment="CSP Directive"/>
+        <column xsi:type="varchar" name="domain" length="255" nullable="false" comment="Domain"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="TAURUS_CSP_WHITELIST_DIRECTIVE_DOMAIN">
+            <column name="directive"/>
+            <column name="domain"/>
+        </constraint>
+    </table>
+    <table name="taurus_csp_report" resource="default" engine="innodb" comment="Taurus CSP Violation Reports">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="varchar" name="directive" length="32" nullable="false" comment="CSP Directive"/>
+        <column xsi:type="varchar" name="blocked_origin" length="255" nullable="false" comment="Blocked Origin"/>
+        <column xsi:type="varchar" name="blocked_url" length="1024" nullable="true" comment="Last Blocked URL"/>
+        <column xsi:type="varchar" name="document_url" length="1024" nullable="true" comment="Last Document URL"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="1" comment="Hits"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="First Seen"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Seen"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="TAURUS_CSP_REPORT_DIRECTIVE_BLOCKED_ORIGIN">
+            <column name="directive"/>
+            <column name="blocked_origin"/>
+        </constraint>
+    </table>
+</schema>

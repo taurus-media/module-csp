@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2024. Taurus. All rights reserved
+ * @author Alex Tolochko
+ */
+ -->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">taurus_csp_whitelist_form.taurus_csp_whitelist_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Add Domain</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back">
+                <url path="*/*/index"/>
+                <class>back</class>
+                <label translate="true">Back</label>
+            </button>
+            <button name="save" class="Taurus\Csp\Block\Adminhtml\Whitelist\SaveButton"/>
+        </buttons>
+        <namespace>taurus_csp_whitelist_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>taurus_csp_whitelist_form.taurus_csp_whitelist_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="taurus_csp_whitelist_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="taurus_csp/whitelist/save"/>
+        </settings>
+        <dataProvider class="Taurus\Csp\Ui\DataProvider\WhitelistFormDataProvider" name="taurus_csp_whitelist_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general">
+        <settings>
+            <label/>
+        </settings>
+        <field name="directive" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Directive</label>
+                <dataScope>directive</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Taurus\Csp\Model\Source\Directive"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="domain" formElement="input" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Domain</label>
+                <dataScope>domain</dataScope>
+                <notice translate="true">E.g.: https://www.google.com (exact domain) or *.google.com (all subdomains, but not google.com itself)</notice>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+    </fieldset>
+</form>

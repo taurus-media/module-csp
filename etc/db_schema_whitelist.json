@@ -1,0 +1,30 @@
+{
+    "taurus_csp_whitelist": {
+        "column": {
+            "entity_id": true,
+            "directive": true,
+            "domain": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "TAURUS_CSP_WHITELIST_DIRECTIVE_DOMAIN": true
+        }
+    },
+    "taurus_csp_report": {
+        "column": {
+            "entity_id": true,
+            "directive": true,
+            "blocked_origin": true,
+            "blocked_url": true,
+            "document_url": true,
+            "hits": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "TAURUS_CSP_REPORT_DIRECTIVE_BLOCKED_ORIGIN": true
+        }
+    }
+}

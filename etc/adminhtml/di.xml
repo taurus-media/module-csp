@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2024. Taurus. All rights reserved
+ * @author Alex Tolochko
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="taurus_csp_report_listing_data_source" xsi:type="string">Taurus\Csp\Model\ResourceModel\Report\Grid\Collection</item>
+                <item name="taurus_csp_whitelist_listing_data_source" xsi:type="string">Taurus\Csp\Model\ResourceModel\Whitelist\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Taurus\Csp\Model\ResourceModel\Report\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">taurus_csp_report</argument>
+            <argument name="resourceModel" xsi:type="string">Taurus\Csp\Model\ResourceModel\Report</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Taurus\Csp\Model\ResourceModel\Whitelist\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">taurus_csp_whitelist</argument>
+            <argument name="resourceModel" xsi:type="string">Taurus\Csp\Model\ResourceModel\Whitelist</argument>
+        </arguments>
+    </virtualType>
+</config>

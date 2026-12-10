@@ -7,13 +7,13 @@
 namespace Taurus\Csp\Helper;
 
 use Magento\Framework\App\Helper\AbstractHelper;
+use Magento\Framework\App\Helper\Context;
+use Taurus\Csp\Model\ResourceModel\Whitelist as WhitelistResource;
 
 class Data extends AbstractHelper
 {
-    const XML_PATH_WHITELIST = 'csp/whitelist/';
-
     /**
-     * CSP directives that have their own whitelist field in the admin config
+     * CSP directives that can have whitelisted domains
      */
     const DIRECTIVES = [
         'script-src',
@@ -27,22 +27,30 @@ class Data extends AbstractHelper
     ];
 
     /**
-     * Get whitelisted domains per CSP directive from admin config
+     * @var WhitelistResource
+     */
+    private WhitelistResource $whitelistResource;
+
+    /**
+     * @param Context $context
+     * @param WhitelistResource $whitelistResource
+     */
+    public function __construct(Context $context, WhitelistResource $whitelistResource)
+    {
+        parent::__construct($context);
+        $this->whitelistResource = $whitelistResource;
+    }
+
+    /**
+     * Get whitelisted domains per CSP directive (System > Tools > CSP Whitelist)
      *
      * @return array [directive => [id => domain]]
      */
     public function getTrustedDomains(): array
     {
         $result = [];
-        foreach (self::DIRECTIVES as $directive) {
-            $configPath = self::XML_PATH_WHITELIST . str_replace('-', '_', $directive);
-            $domains = explode("\n", (string)$this->scopeConfig->getValue($configPath));
-            foreach ($domains as $i => $domain) {
-                $domain = trim($domain);
-                if ($domain !== '') {
-                    $result[$directive]['custom_config_' . $i] = $domain;
-                }
-            }
+        foreach ($this->whitelistResource->getAllDomains() as $id => $row) {
+            $result[$row['directive']]['taurus_' . $id] = $row['domain'];
         }
 
         return $result;

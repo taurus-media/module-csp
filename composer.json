@@ -1,11 +1,12 @@
 {
   "name": "taurus/module-csp",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "CSP whitelisting improvements",
   "type": "magento2-module",
   "require": {
     "magento/framework": "*",
-    "magento/module-csp": "*"
+    "magento/module-csp": "*",
+    "magento/module-page-cache": "*"
   },
   "license": [
     "MIT"
